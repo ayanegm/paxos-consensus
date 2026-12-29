@@ -1,0 +1,38 @@
+services:
+  node1:
+    build: .
+    container_name: node1
+    ports:
+      - "5001:5000"
+    environment:
+      - ALL_NODES=http://node1:5000,http://node2:5000,http://node3:5000
+      - STATE_FILE=/data/state.json
+    volumes:
+      - node1_data:/data
+
+  node2:
+    build: .
+    container_name: node2
+    ports:
+      - "5002:5000"
+    environment:
+      - ALL_NODES=http://node1:5000,http://node2:5000,http://node3:5000
+      - STATE_FILE=/data/state.json
+    volumes:
+      - node2_data:/data
+
+  node3:
+    build: .
+    container_name: node3
+    ports:
+      - "5003:5000"
+    environment:
+      - ALL_NODES=http://node1:5000,http://node2:5000,http://node3:5000
+      - STATE_FILE=/data/state.json
+    volumes:
+      - node3_data:/data
+
+volumes:
+  node1_data:
+  node2_data:
+  node3_data:
